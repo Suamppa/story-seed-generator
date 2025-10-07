@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Seed Generator</title>
+<style>
+  :root {
+    --bg: #1c1b22;
+    --fg: #e6e3dc;
+    --accent: #d7a85b;
+    --muted: #aaa;
+  }
+
+  body {
+    font-family: "Georgia", serif;
+    background: var(--bg);
+    color: var(--fg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    padding: 2rem 1rem;
+    min-height: 90vh;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent);
+  }
+
+  p.subtitle {
+    margin-top: 0;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  button {
+    margin: 1.5rem 0;
+    padding: 0.8rem 1.2rem;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 0.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  button:hover {
+    background: #e7c47a;
+  }
+
+  .result {
+    max-width: 600px;
+    text-align: center;
+    line-height: 1.6;
+    border: 1px solid var(--accent);
+    border-radius: 0.6rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 1.5rem;
+  }
+
+  .category {
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--muted);
+    text-decoration: underline;
+  }
+</style>
+</head>
+
+<body>
+  <h1>Story Seed Generator</h1>
+  <p class="subtitle">Myths, fables, legends, and histories</p>
+
+  <div id="result" class="result">
+    <p>Press "Generate" to conjure a new seed.</p>
+  </div>
+
+  <button id="generate">Generate</button>
+
+  <footer>By Samppa Alatalo • <a href="https://www.salatalo.com/" target="_blank">salatalo.com</a> • v1.0</footer>
+
+  <script>
+    const themes = [
+      "Betrayal between kin",
+      "Sacrifice for the greater good",
+      "Transformation and loss",
+      "The pursuit of forbidden knowledge",
+      "Divine indifference",
+      "Pride before downfall",
+      "The cost of truth",
+      "Rebirth through ruin",
+      "The illusion of choice",
+      "Harmony broken by ambition",
+      "Mercy mistaken for weakness",
+      "Faith tested by silence"
+    ];
+
+    const motifs = [
+      "A mirror that reflects the soul, not the face",
+      "A storm that lasts eleven days",
+      "A god’s laughter carved in stone",
+      "A caravan that never arrives",
+      "A fruit that grows only in moonlight",
+      "A serpent shedding a crown",
+      "A shadow that moves before its owner",
+      "A well whose water forgets names",
+      "A broken sun-dial",
+      "A bell that tolls in no wind",
+      "A silver tree in the desert",
+      "A mask that remembers every wearer",
+      "A city that trades memories",
+      "A festival without dawn",
+      "A beast made of sand",
+      "The echo of a forgotten prayer",
+      "A child who dreams of being a god",
+      "A relic that burns when spoken to",
+      "The footprints of a vanished saint",
+      "A melody no one can sing twice"
+    ];
+
+    const archetypes = [
+      "The forgotten god",
+      "The prophet who lies",
+      "The mortal who challenges the divine",
+      "The trickster in exile",
+      "The scholar who fears their own discovery",
+      "The pilgrim who walks in circles",
+      "The guardian bound by oaths",
+      "The merchant of impossible wares",
+      "The ruler haunted by memory",
+      "The martyr who never died",
+      "The child of two faiths",
+      "The lover who bargains with death"
+    ];
+
+    const tones = ["Tragic", "Cautionary", "Reverent", "Ironic", "Hopeful", "Ambiguous"];
+    const types = ["Myth", "Fable", "Legend", "Folktale"];
+
+    function randomItem(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function generateSeed() {
+      const theme = randomItem(themes);
+      const motif = randomItem(motifs);
+      const archetype = randomItem(archetypes);
+      const tone = randomItem(tones);
+      const type = randomItem(types);
+
+      const summary = `A ${type.toLowerCase()} (${tone.toLowerCase()} tone) about <span class="category">${archetype.toLowerCase()}</span>, 
+      centered on <span class="category">${theme.toLowerCase()}</span>, and featuring <span class="category">${motif.toLowerCase()}</span>.`;
+
+      document.getElementById("result").innerHTML = `<p>${summary}</p>`;
+    }
+
+    document.getElementById("generate").addEventListener("click", generateSeed);
+  </script>
+</body>
+</html>
