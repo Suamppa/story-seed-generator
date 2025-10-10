@@ -1,0 +1,36 @@
+name: Build Distribution
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Build distribution
+      run: |
+        chmod +x build.sh
+        ./build.sh
+        
+    - name: Upload distribution artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: dist
+        path: dist/
+        retention-days: 30
+        
+    - name: Show dist contents
+      run: |
+        echo "Distribution files:"
+        ls -lh dist/
+        echo ""
+        echo "File sizes:"
+        du -h dist/*
