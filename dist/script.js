@@ -8,7 +8,7 @@ const types = [ "Myth", "Fable", "Legend", "Folktale"];
 * @returns {string}
 */
 function randomItem(list) {
-return list[Math.floor(Math.random() * list.length)];
+return list[Math.floor(Math.random() /* TEST_12345 */ * list.length)];
 }
 /**
 * @param {HTMLElement} element
