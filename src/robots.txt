@@ -1,4 +1,9 @@
 User-agent: *
-Disallow: /*.png$
-Disallow: /*.jpg$
-Disallow: /*.ico$
+Allow: /
+
+# Disallow image files from being indexed (but still crawlable)
+User-agent: Googlebot-Image
+Disallow: /
+
+# Sitemap location
+Sitemap: https://suamppa.github.io/story-seed-generator/sitemap.xml
