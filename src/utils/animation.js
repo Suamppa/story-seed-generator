@@ -7,14 +7,17 @@ export function animateContentChange(element, newContent) {
         throw new TypeError("Expected an HTMLParagraphElement");
     }
 
-    /** @param {HTMLElement} e */
-    const getElementHeightCss = (e) => `calc(${e.scrollHeight}px - calc(1.5rem * 2))`;
+    // Set an explicit height from current height to enable height transition
+    element.style.height = `calc(${element.scrollHeight}px - calc(1.5rem * 2))`;
+    newContent.style.opacity = "0";
 
+    // Triggers after previous content fade-out transition ends
     element.addEventListener(
         "transitionend",
         () => {
+            // Replace content, set new height, and initiate content fade-in
             element.replaceChildren(newContent);
-            element.style.height = getElementHeightCss(element);
+            element.style.height = `${newContent.scrollHeight}px`;
             setTimeout(() => {
                 newContent.style.opacity = "1";
             });
@@ -22,8 +25,15 @@ export function animateContentChange(element, newContent) {
         { once: true },
     );
 
-    element.style.height = getElementHeightCss(element);
-    newContent.style.opacity = "0";
+    // Triggers after new content fade-in transition ends to reset height
+    newContent.addEventListener(
+        "transitionend",
+        () => {
+            element.style.height = "";
+        },
+        { once: true },
+    );
+
     for (const child of element.children) {
         if (child instanceof HTMLElement) {
             child.style.opacity = "0";
