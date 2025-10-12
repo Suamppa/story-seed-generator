@@ -9,5 +9,5 @@ The project was kickstarted by AI but the rest is all me. Hence the wordings in 
 ### With `http-server`
 
 ```bash
-npx http-server [path/to/project-root] -o [path/to/project-root]/src
+npx http-server [path/to/project-root]/src -o
 ```
