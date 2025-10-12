@@ -8,36 +8,37 @@ export function generateSeed() {
 
     const content = contentLoader.getAll();
 
-    const theme = document.createTextNode(randomItem(content.themes).toLowerCase());
-    const motif = document.createTextNode(randomItem(content.motifs).toLowerCase());
-    const archetype = document.createTextNode(randomItem(content.archetypes).toLowerCase());
-    const tone = document.createTextNode(randomItem(content.tones).toLowerCase());
-    const type = document.createTextNode(randomItem(content.types).toLowerCase());
+    const theme = randomItem(content.themes);
+    const motif = randomItem(content.motifs);
+    const archetype = randomItem(content.archetypes);
+    const tone = randomItem(content.tones);
+    const type = randomItem(content.types);
 
     const p = document.createElement("p");
     p.classList.add("seed");
 
-    const archetypeSpan = document.createElement("span");
-    archetypeSpan.classList.add("category");
-    archetypeSpan.appendChild(archetype);
-    const themeSpan = document.createElement("span");
-    themeSpan.classList.add("category");
-    themeSpan.appendChild(theme);
-    const motifSpan = document.createElement("span");
-    motifSpan.classList.add("category");
-    motifSpan.appendChild(motif);
-
     p.appendChild(document.createTextNode("A "));
-    p.appendChild(type);
+    p.appendChild(document.createTextNode(type.toLowerCase()));
     p.appendChild(document.createTextNode(" ("));
-    p.appendChild(tone);
+    p.appendChild(document.createTextNode(tone.toLowerCase()));
     p.appendChild(document.createTextNode(" tone) about "));
-    p.appendChild(archetypeSpan);
+    p.appendChild(createCategorySpan(archetype));
     p.appendChild(document.createTextNode(", centered on "));
-    p.appendChild(themeSpan);
+    p.appendChild(createCategorySpan(theme));
     p.appendChild(document.createTextNode(", and featuring "));
-    p.appendChild(motifSpan);
+    p.appendChild(createCategorySpan(motif));
     p.appendChild(document.createTextNode("."));
 
     animateContentChange(resultElement, p);
+}
+
+/**
+ * @param {string} content
+ * @returns {HTMLSpanElement}
+ */
+function createCategorySpan(content) {
+    const span = document.createElement("span");
+    span.classList.add("category");
+    span.appendChild(document.createTextNode(content.toLowerCase()));
+    return span;
 }
