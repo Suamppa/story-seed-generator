@@ -15,6 +15,10 @@ a:hover {
   text-decoration: underline;
 }
 
+address {
+  font-style: normal;
+}
+
 body {
   align-items: center;
   background: var(--bg);
@@ -47,7 +51,7 @@ footer {
   bottom: 0;
   color: var(--muted);
   font-size: 0.8rem;
-  margin: 1rem 0;
+  margin: 1rem 0 2rem 0;
   position: fixed;
   text-align: center;
 }
