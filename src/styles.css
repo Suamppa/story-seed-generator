@@ -55,6 +55,7 @@ footer {
   bottom: 0;
   color: var(--muted);
   font-size: 0.8rem;
+  line-height: 1.6;
   margin: 1rem 0 2rem 0;
   position: fixed;
   text-align: center;
