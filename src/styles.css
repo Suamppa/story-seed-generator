@@ -34,8 +34,9 @@ body {
   display: flex;
   flex-direction: column;
   font-family: "Georgia", serif;
-  height: 99%;
+  height: 100vh;
   justify-content: start;
+  margin: 0;
   padding: 2rem 1rem;
 }
 
@@ -81,8 +82,8 @@ header {
 }
 
 html {
-  height: 99%;
   margin: 0;
+  min-height: 100%;
   padding: 0;
 }
 
