@@ -131,7 +131,7 @@ p.subtitle {
 }
 
 .wrapper {
-  align-content: center;
+  justify-content: center;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
