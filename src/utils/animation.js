@@ -8,7 +8,7 @@ export function animateContentChange(element, newContent) {
     }
 
     // Set an explicit height from current height to enable height transition
-    element.style.height = `calc(${element.scrollHeight}px - calc(1.5rem * 2))`;
+    element.style.height = `${element.scrollHeight}px`;
     newContent.style.opacity = "0";
 
     // Triggers after previous content fade-out transition ends
@@ -17,7 +17,7 @@ export function animateContentChange(element, newContent) {
         () => {
             // Replace content, set new height, and initiate content fade-in
             element.replaceChildren(newContent);
-            element.style.height = `${newContent.scrollHeight}px`;
+            element.style.height = `calc(${newContent.scrollHeight}px + calc(1.5rem * 2))`;
             setTimeout(() => {
                 newContent.style.opacity = "1";
             });
