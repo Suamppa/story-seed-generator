@@ -34,7 +34,7 @@ body {
   display: flex;
   flex-direction: column;
   font-family: "Georgia", serif;
-  height: 100vh;
+  min-height: 100vh;
   justify-content: start;
   margin: 0;
   padding: 2rem 1rem;
